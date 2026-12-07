@@ -99,7 +99,7 @@ def checkin_one(cookie, index):
         return f"{email}----{mess}----剩余({time_left})天"
     else:
         # 真正的失败，只打印 code 和 message，不打印超长的 list 账单
-        return f"账号{index}({email}): 签到失败 [{code}] {mess} ----剩余({time_left})天"
+        raise RuntimeError(f"账号{index}({email}): 签到失败 [{code}] {mess} ----剩余({time_left})天")
 
 def start():
     if not cookies or cookies[0] == "":
